@@ -1,0 +1,13 @@
+{
+  "name": "huquqplus-bellashuv",
+  "version": "1.0.0",
+  "description": "HuquqPlus bellashuvi - nogironligi bo'lgan shaxslarning huquqlari bo'yicha bilim bellashuvi",
+  "author": "Zafarbek Ergashov",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/share": "^8.0.3"
+  }
+}
