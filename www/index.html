@@ -288,8 +288,8 @@ const both=(mine||G.picked===-1)&&(his||opGone);
 if((both||el>=lim+800)&&M.revealed!==i){M.revealed=i;onlineReveal(i)}
 if(M.revealed===i&&his&&!G.res[i].opSeen){G.res[i].opSeen=true;onlineReveal(i,true)}
 if(sAt(i+1)===undefined&&(both||el>=lim)){const next=both?t+REV:st+lim+REV;mRef.child('s/'+(i+1)).transaction(c=>c===null?next:undefined)}}
-function onlinePick(k){const i=M.shown;if(G.picked!==null||M.revealed===i)return;G.picked=k;const ms=now()-sAt(i);mRef.child('a/'+uid+'/'+i).set({k,ms});
-document.querySelectorAll('.opt')[k].classList.add('pick');$('#after').innerHTML='<div class="fb small mute">Javobingiz qabul qilindi. Raqib javobini kutyapmiz…</div>'}
+function onlinePick(k){const i=M.shown;if(G.picked!==null||M.revealed===i)return;G.picked=k;const ms=now()-sAt(i);
+document.querySelectorAll('.opt')[k].classList.add('pick');$('#after').innerHTML='<div class="fb small mute">Javobingiz qabul qilindi. Raqib javobini kutyapmiz…</div>';mRef.child('a/'+uid+'/'+i).set({k,ms})}
 function onlineReveal(i,update){const q=G.qs[i],mine=A(uid,i)||{k:G.picked??-1,ms:OSEC*1000},his=A(G.op.uid,i);const ok=mine.k===q.a;
 if(!update){const pts=ptsFor(ok,mine.ms,OSEC);G.me+=pts;track(q,ok);G.res[i]={ok,q,p:mine.k,pts};save()}
 let opOk=null,opPts=0;if(his){opOk=his.k===q.a;opPts=ptsFor(opOk,his.ms,OSEC);if(!G.res[i].opCount){G.res[i].opCount=true;G.os+=opPts}}
